@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://bdhj335x7t2g7"]
+
+[ext_resource type="Script" uid="uid://dofca1qj8fgmx" path="res://enemy_ship.gd" id="1_t2jus"]
+[ext_resource type="Texture2D" uid="uid://bdj68m3o83tjt" path="res://zombie.png" id="2_5iamw"]
+[ext_resource type="Texture2D" uid="uid://blog02jkdsvay" path="res://dead_body.png" id="3_q88n7"]
+[ext_resource type="Texture2D" uid="uid://d04co1j2se6gf" path="res://blood_splatter.png" id="4_602fc"]
+[ext_resource type="AudioStream" uid="uid://5mw37qynlmmc" path="res://monster_die.ogg" id="5_mdojm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kbveo"]
+radius = 49.2544
+
+[node name="EnemyShip" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_t2jus")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_kbveo")
+
+[node name="Graphics" type="Node2D" parent="."]
+
+[node name="Alive" type="Sprite2D" parent="Graphics"]
+rotation = -3.14159
+texture = ExtResource("2_5iamw")
+
+[node name="Dead" type="Sprite2D" parent="Graphics"]
+visible = false
+z_index = -1
+texture = ExtResource("3_q88n7")
+
+[node name="BloodSplatter" type="Sprite2D" parent="Graphics/Dead"]
+self_modulate = Color(0.565434, 0.377324, 0.183806, 1)
+show_behind_parent = true
+position = Vector2(-4, -3)
+texture = ExtResource("4_602fc")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+target_position = Vector2(0, -70)
+collision_mask = 3
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_mdojm")
+bus = &"sfx"

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dy5xkfvkh6ffe"]
+
+[ext_resource type="Script" uid="uid://dk8g3eg8bfleb" path="res://unit_manager.gd" id="1_dv4ji"]
+[ext_resource type="PackedScene" uid="uid://bdhj335x7t2g7" path="res://enemy_ship.tscn" id="2_477hm"]
+
+[node name="UnitManager" type="Node2D"]
+script = ExtResource("1_dv4ji")
+enemy_ship = ExtResource("2_477hm")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.8
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="spawnunit"]

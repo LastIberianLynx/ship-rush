@@ -1,0 +1,108 @@
+[gd_scene load_steps=6 format=3 uid="uid://drtl5ltcctdpc"]
+
+[ext_resource type="Texture2D" uid="uid://bx57sm6b8j4ig" path="res://white_sq.png" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://dn24r4i54t06w" path="res://player.tscn" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://bdhj335x7t2g7" path="res://enemy_ship.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://dy5xkfvkh6ffe" path="res://unit_manager.tscn" id="4_aqk2v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fj7yv"]
+size = Vector2(74, 70)
+
+[node name="World" type="Node2D"]
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="Floor" type="Sprite2D" parent="Environment"]
+self_modulate = Color(0.160784, 0.592157, 1, 1)
+z_index = -2
+position = Vector2(176, 150)
+scale = Vector2(510.781, 402.25)
+texture = ExtResource("1_f3sb7")
+
+[node name="Block" type="Sprite2D" parent="Environment"]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-670, 207)
+texture = ExtResource("1_f3sb7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Environment/Block"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Block/StaticBody2D"]
+shape = SubResource("RectangleShape2D_fj7yv")
+
+[node name="Block4" type="Sprite2D" parent="Environment"]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(791, 21)
+texture = ExtResource("1_f3sb7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Environment/Block4"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Block4/StaticBody2D"]
+shape = SubResource("RectangleShape2D_fj7yv")
+
+[node name="Block5" type="Sprite2D" parent="Environment"]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(651, 551)
+texture = ExtResource("1_f3sb7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Environment/Block5"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Block5/StaticBody2D"]
+shape = SubResource("RectangleShape2D_fj7yv")
+
+[node name="Block6" type="Sprite2D" parent="Environment"]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-435, -313)
+texture = ExtResource("1_f3sb7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Environment/Block6"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Block6/StaticBody2D"]
+shape = SubResource("RectangleShape2D_fj7yv")
+
+[node name="Block2" type="Sprite2D" parent="Environment"]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(286, 145)
+texture = ExtResource("1_f3sb7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Environment/Block2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Block2/StaticBody2D"]
+shape = SubResource("RectangleShape2D_fj7yv")
+
+[node name="Block3" type="Sprite2D" parent="Environment"]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(-310, 831)
+texture = ExtResource("1_f3sb7")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Environment/Block3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Environment/Block3/StaticBody2D"]
+shape = SubResource("RectangleShape2D_fj7yv")
+
+[node name="EnemyShip" parent="." instance=ExtResource("3_tlwt5")]
+
+[node name="EnemyShip2" parent="." instance=ExtResource("3_tlwt5")]
+position = Vector2(558, 316)
+rotation = 0.785398
+
+[node name="EnemyShip3" parent="." instance=ExtResource("3_tlwt5")]
+position = Vector2(446, -125)
+rotation = 0.523599
+
+[node name="EnemyShip4" parent="." instance=ExtResource("3_tlwt5")]
+position = Vector2(-656, -68)
+rotation = 0.523599
+
+[node name="EnemyShip5" parent="." instance=ExtResource("3_tlwt5")]
+position = Vector2(1121, 744)
+rotation = 0.523599
+
+[node name="EnemyShip6" parent="." instance=ExtResource("3_tlwt5")]
+position = Vector2(1022, -52.0001)
+rotation = 0.523599
+
+[node name="Player" parent="." groups=["player"] instance=ExtResource("2_fj7yv")]
+position = Vector2(-310, 831)
+
+[node name="UnitManager" parent="." instance=ExtResource("4_aqk2v")]
+player_node_path = NodePath("../Player")

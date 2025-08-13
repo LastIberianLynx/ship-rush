@@ -1,0 +1,174 @@
+[gd_scene load_steps=9 format=3 uid="uid://dn24r4i54t06w"]
+
+[ext_resource type="Script" uid="uid://dqpfxq2d65tym" path="res://player.gd" id="1_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://cc7jasnpieun7" path="res://shooter.png" id="2_dw050"]
+[ext_resource type="Texture2D" uid="uid://blog02jkdsvay" path="res://dead_body.png" id="3_b26j0"]
+[ext_resource type="Texture2D" uid="uid://d04co1j2se6gf" path="res://blood_splatter.png" id="4_n7ghd"]
+[ext_resource type="AudioStream" uid="uid://5mw37qynlmmc" path="res://monster_die.ogg" id="5_nvl01"]
+[ext_resource type="AudioStream" uid="uid://kxupk1kuq3kf" path="res://shotgun_shot1.wav" id="6_ivps1"]
+[ext_resource type="Texture2D" uid="uid://lmb4qsx0umfk" path="res://muzzle_flash.png" id="7_urp6f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bwjto"]
+radius = 45.5412
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("label_score")]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_1jxqw")
+label_score = NodePath("CanvasLayer/Panel/ScoreLabel")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_bwjto")
+
+[node name="Graphics" type="Node2D" parent="."]
+
+[node name="Alive" type="Sprite2D" parent="Graphics"]
+rotation = -3.14159
+texture = ExtResource("2_dw050")
+
+[node name="Dead" type="Sprite2D" parent="Graphics"]
+visible = false
+z_index = -1
+texture = ExtResource("3_b26j0")
+
+[node name="BloodSplatter" type="Sprite2D" parent="Graphics/Dead"]
+self_modulate = Color(0.565434, 0.377324, 0.183806, 1)
+show_behind_parent = true
+position = Vector2(-4, -3)
+texture = ExtResource("4_n7ghd")
+
+[node name="RayCast2D" type="RayCast2D" parent="."]
+position = Vector2(-1, 0)
+target_position = Vector2(-1000, 0)
+collision_mask = 3
+
+[node name="RayCast2D2" type="RayCast2D" parent="."]
+position = Vector2(-1, 0)
+target_position = Vector2(1000, 0)
+collision_mask = 3
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_nvl01")
+bus = &"sfx"
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_ivps1")
+bus = &"sfx"
+
+[node name="MuzzleFlash" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 0.980249, 0.641207, 1)
+position = Vector2(-48, 5.72205e-06)
+rotation = -1.5708
+scale = Vector2(1.30387, 1.36905)
+texture = ExtResource("7_urp6f")
+
+[node name="Timer" type="Timer" parent="MuzzleFlash"]
+wait_time = 0.05
+one_shot = true
+
+[node name="MuzzleFlash2" type="Sprite2D" parent="."]
+visible = false
+self_modulate = Color(1, 0.980249, 0.641207, 1)
+position = Vector2(47, -4.54747e-13)
+rotation = -4.71239
+scale = Vector2(1.30387, 1.36905)
+texture = ExtResource("7_urp6f")
+
+[node name="Timer" type="Timer" parent="MuzzleFlash2"]
+wait_time = 0.05
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="DeathScreen" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/DeathScreen"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.309804)
+
+[node name="Panel" type="Panel" parent="CanvasLayer/DeathScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = -58.0
+offset_right = 135.0
+offset_bottom = 58.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/DeathScreen/Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -37.5
+offset_top = 19.0
+offset_right = 37.5
+offset_bottom = 42.0
+grow_horizontal = 2
+text = "You Lost !"
+
+[node name="Button" type="Button" parent="CanvasLayer/DeathScreen/Panel"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -32.5
+offset_top = -57.0
+offset_right = 32.5
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Restart
+"
+
+[node name="Panel" type="Panel" parent="CanvasLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 284.0
+offset_top = -306.0
+offset_right = 554.0
+offset_bottom = -242.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -37.5
+offset_top = 19.0
+offset_right = 37.5
+offset_bottom = 42.0
+grow_horizontal = 2
+text = "You Lost !"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.6, 0.6)
+
+[connection signal="timeout" from="MuzzleFlash/Timer" to="MuzzleFlash" method="hide"]
+[connection signal="timeout" from="MuzzleFlash2/Timer" to="MuzzleFlash2" method="hide"]
+[connection signal="button_up" from="CanvasLayer/DeathScreen/Panel/Button" to="." method="restart"]
